@@ -15,7 +15,12 @@ func New(b, a []float64) *DirectFormI {
 }
 
 func (f *DirectFormI) Reset() {
-	f.SetState(State{X: make([]float64, len(f.x)), Y: make([]float64, len(f.y))})
+	for i := range f.x {
+		f.x[i] = 0
+	}
+	for i := range f.y {
+		f.y[i] = 0
+	}
 }
 
 func (f *DirectFormI) Step(input float64) float64 {

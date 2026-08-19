@@ -10,6 +10,7 @@ func (f *DirectFormI) State() State {
 }
 
 func (f *DirectFormI) SetState(s State) {
+	copy(f.x, s.X)
 	copy(f.y, s.Y)
 }
 
